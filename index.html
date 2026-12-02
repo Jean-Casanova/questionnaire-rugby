@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Profil Rugby" />
+  <meta name="theme-color" content="#16263e" />
+  <title>Questionnaire Profil Mental — Jeune Rugbyman (iPhone)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #143628;
+      --primary-light: #1f523d;
+      --navy: #16263e;
+      --accent: #d4a017;
+      --accent-soft: #fdf6e3;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --radius: 16px;
+      --shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(80px + var(--safe-bottom));
+      overscroll-behavior-y: contain;
+    }
+
+    header {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: calc(18px + var(--safe-top)) 16px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(212, 160, 23, 0.22);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 12px 0;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    /* >= 16px font-size prevents Safari auto-zoom on iPhone */
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      color: var(--text);
+      background: #fff;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2316263e' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 54, 40, 0.12);
+    }
+
+    .consigne-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+    .consigne-box strong { color: var(--navy); }
+
+    /* Sticky iPhone top bar */
+    .progress-sticky {
+      position: sticky;
+      top: calc(6px + var(--safe-top));
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .progress-text {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #22c55e 100%);
+      transition: width 0.25s ease;
+    }
+    .sticky-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .auto-scroll-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auto-scroll-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+    .btn-next-missing {
+      background: #eef2ff;
+      color: var(--navy);
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-next-missing:active { background: #e0e7ff; }
+
+    /* Question Cards optimized for iPhone thumb reach */
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      margin-bottom: 12px;
+      scroll-margin-top: 118px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .question-card.answered {
+      border-color: #bbf7d0;
+      background: #fcfefd;
+    }
+    .question-card.highlight-missing {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+    }
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+    .q-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .question-card.answered .q-num {
+      background: var(--success);
+    }
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Large 56px+ height buttons for comfortable iPhone tapping */
+    .likert-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .likert-btn {
+      min-height: 58px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 6px 2px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
+    }
+    .likert-btn:active {
+      transform: scale(0.95);
+    }
+    .likert-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(20, 54, 40, 0.28);
+    }
+    .likert-btn .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .likert-btn .lbl {
+      font-size: 0.63rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-top: 3px;
+      opacity: 0.92;
+    }
+
+    /* Send panel */
+    .send-panel {
+      background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-top: 18px;
+      display: none;
+      scroll-margin-top: 118px;
+    }
+    .send-panel.visible { display: block; }
+    .send-panel h2 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .send-panel p {
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-action {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      touch-action: manipulation;
+    }
+    .btn-action:active { transform: scale(0.98); }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-share { background: var(--navy); color: #fff; }
+    .btn-copy { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+    .toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(22, 38, 62, 0.95);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    .footer-reset {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="badge">Catégories U12 à U15 • Rugby</span>
+    <h1>Profil Mental &amp; Comportemental</h1>
+    <p class="subtitle">Questionnaire individuel joueur (30 questions)</p>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Identité du joueur -->
+  <div class="card">
+    <div class="card-title">🏉 Tes informations</div>
+    <div class="grid-fields">
+      <div>
+        <label class="field-label" for="playerName">Prénom / Nom *</label>
+        <input type="text" id="playerName" placeholder="Ex. : Léo Martin" autocomplete="name" />
+      </div>
+      <div>
+        <label class="field-label" for="playerPosition">Catégorie / Poste *</label>
+        <input type="text" id="playerPosition" placeholder="Ex. : U14 - Troisième ligne" />
+      </div>
+      <div>
+        <label class="field-label" for="sessionDate">Date</label>
+        <input type="date" id="sessionDate" />
+      </div>
+      <div>
+        <label class="field-label" for="seasonMoment">Moment de saison</label>
+        <select id="seasonMoment">
+          <option value="Pré-saison / Reprise">Pré-saison / Reprise</option>
+          <option value="Début de phase championnat" selected>Début de phase championnat</option>
+          <option value="Milieu de saison">Milieu de saison</option>
+          <option value="Phases finales / Tournois">Phases finales / Tournois</option>
+          <option value="Fin de saison">Fin de saison</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consigne -->
+  <div class="consigne-box">
+    <strong>CONSIGNE :</strong> Ce n'est pas un examen et il n'y a pas de bonne ou de mauvaise réponse : chaque équipe a besoin de profils différents. Réponds spontanément selon ce que tu fais vraiment à l'entraînement et en match.
+  </div>
+
+  <!-- Barre de progression sticky -->
+  <div class="progress-sticky">
+    <div class="progress-row">
+      <span class="progress-text" id="progressText">Progression : 0 / 30</span>
+      <span class="progress-text" id="progressPercent">0 %</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="sticky-controls">
+      <label class="auto-scroll-toggle">
+        <input type="checkbox" id="autoAdvance" checked />
+        Défilement auto
+      </label>
+      <button type="button" class="btn-next-missing" onclick="scrollToNextMissing()">Suivante non répondue ↓</button>
+    </div>
+  </div>
+
+  <!-- Liste des 30 questions -->
+  <div id="questionsContainer"></div>
+
+  <!-- Panneau de transmission au coach -->
+  <div class="send-panel" id="sendPanel">
+    <h2>✅ Questionnaire complet (30 / 30) !</h2>
+    <p>Bravo ! Envoie maintenant tes réponses à ton éducateur en un clic :</p>
+    <div class="actions-col">
+      <button type="button" class="btn-action btn-whatsapp" onclick="sendViaWhatsApp()">📲 Envoyer sur WhatsApp</button>
+      <button type="button" class="btn-action btn-share" onclick="shareNativeiOS()">📤 Partager (SMS, Mail, AirDrop…)</button>
+      <button type="button" class="btn-action btn-copy" onclick="copyResultCode()">📋 Copier le code pour le coach</button>
+    </div>
+  </div>
+
+  <div class="footer-reset">
+    <button type="button" class="btn-reset" onclick="resetForm()">Effacer mes réponses et recommencer</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var QUESTIONS = [
+    { id: 1, text: "Avant le coup d'envoi d'un gros match, j'ai souvent le ventre noué ou peur de mal faire.", code: "D", axis: "1. Gestion de la pression" },
+    { id: 2, text: "Après une erreur (un en-avant, un plaquage raté), j'arrive vite à passer à l'action suivante.", code: "R", axis: "1. Gestion de la pression" },
+    { id: 3, text: "Quand l'arbitre prend une décision injuste ou que l'adversaire provoque, je m'énerve facilement.", code: "D", axis: "1. Gestion de la pression" },
+    { id: 4, text: "Dans les moments chauds en fin de match, je garde mon calme et ma lucidité.", code: "R", axis: "1. Gestion de la pression" },
+    { id: 5, text: "Si je rate le début de mon match, j'ai tendance à me décourager ou à sortir de la partie.", code: "D", axis: "1. Gestion de la pression" },
+    { id: 6, text: "J'ai confiance en mes capacités au moment d'aller au contact ou de tenter un geste difficile.", code: "R", axis: "1. Gestion de la pression" },
+    { id: 7, text: "Quand un coéquipier fait une erreur, mon premier réflexe est de l'encourager plutôt que de lui faire un reproche.", code: "D", axis: "2. Esprit d'équipe & Solidarité" },
+    { id: 8, text: "Sur le terrain, je joue d'abord pour faire briller mes coéquipiers et avancer ensemble.", code: "D", axis: "2. Esprit d'équipe & Solidarité" },
+    { id: 9, text: "Il m'arrive de râler contre mes partenaires quand le jeu ne va pas comme je veux.", code: "R", axis: "2. Esprit d'équipe & Solidarité" },
+    { id: 10, text: "J'accepte facilement les décisions des coachs (poste, temps de jeu, remplacements) même quand elles me déçoivent.", code: "D", axis: "2. Esprit d'équipe & Solidarité" },
+    { id: 11, text: "Je fais confiance aux autres joueurs de l'équipe pour faire leur boulot en défense.", code: "D", axis: "2. Esprit d'équipe & Solidarité" },
+    { id: 12, text: "Quand un coéquipier est en difficulté (isolé au sol, débordé), je fais l'effort de venir l'aider immédiatement.", code: "D", axis: "2. Esprit d'équipe & Solidarité" },
+    { id: 13, text: "À l'entraînement, je m'applique sur les exercices techniques même quand ils sont répétitifs.", code: "D", axis: "3. Engagement & Rigueur" },
+    { id: 14, text: "Quand l'exercice physique devient très dur (courses, répétitions), j'ai tendance à lever le pied.", code: "R", axis: "3. Engagement & Rigueur" },
+    { id: 15, text: "Je fais attention à mon matériel, à mon hygiène de vie et à la ponctualité.", code: "D", axis: "3. Engagement & Rigueur" },
+    { id: 16, text: "En match, je ne lâche rien jusqu'au coup de sifflet final, même si on est menés au score.", code: "D", axis: "3. Engagement & Rigueur" },
+    { id: 17, text: "J'ai parfois du mal à rester concentré pendant les consignes ou les séances vidéo.", code: "R", axis: "3. Engagement & Rigueur" },
+    { id: 18, text: "On peut toujours compter sur moi pour respecter le plan de jeu et les consignes de l'équipe.", code: "D", axis: "3. Engagement & Rigueur" },
+    { id: 19, text: "Sur le terrain, je parle beaucoup pour replacer les autres, annoncer les montées ou encourager.", code: "D", axis: "4. Communication & Leadership" },
+    { id: 20, text: "Je suis plutôt du genre discret dans le vestiaire et sur le pré.", code: "R", axis: "4. Communication & Leadership" },
+    { id: 21, text: "Quand l'équipe doute ou prend un essai, j'ose prendre la parole pour remobiliser le groupe.", code: "D", axis: "4. Communication & Leadership" },
+    { id: 22, text: "J'ai plein d'énergie et d'enthousiasme dès l'échauffement.", code: "D", axis: "4. Communication & Leadership" },
+    { id: 23, text: "J'ai du mal à m'imposer ou à réclamer le ballon quand je vois une ouverture.", code: "R", axis: "4. Communication & Leadership" },
+    { id: 24, text: "J'aime prendre des responsabilités (capitaine, leader de touche, annonceur).", code: "D", axis: "4. Communication & Leadership" },
+    { id: 25, text: "J'aime comprendre le « pourquoi » des combinaisons et de la stratégie, pas seulement exécuter.", code: "D", axis: "5. Créativité & Sens tactique" },
+    { id: 26, text: "Je préfère jouer simple et appliquer ce que je connais déjà plutôt que tenter des coups risqués.", code: "R", axis: "5. Créativité & Sens tactique" },
+    { id: 27, text: "En match, j'aime improviser et tenter des gestes créatifs (passe après contact, jeu au pied, relance).", code: "D", axis: "5. Créativité & Sens tactique" },
+    { id: 28, text: "Je suis toujours partant pour essayer un nouveau poste ou un nouvel exercice.", code: "D", axis: "5. Créativité & Sens tactique" },
+    { id: 29, text: "Je regarde souvent du rugby (Top 14, équipe de France) en observant comment jouent les pros à mon poste.", code: "D", axis: "5. Créativité & Sens tactique" },
+    { id: 30, text: "Les changements de tactique de dernière minute ont tendance à me perturber.", code: "R", axis: "5. Créativité & Sens tactique" }
+  ];
+
+  var SCALE_LABELS = {
+    1: "Pas du tout",
+    2: "Plutôt pas",
+    3: "Neutre",
+    4: "Plutôt oui",
+    5: "Tout à fait"
+  };
+
+  var STORAGE_KEY = "rugby_iphone_player_v1";
+  var state = {
+    name: "",
+    position: "",
+    date: new Date().toISOString().split("T")[0],
+    moment: "Début de phase championnat",
+    answers: {}
+  };
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state.name = parsed.name || "";
+          state.position = parsed.position || "";
+          state.date = parsed.date || state.date;
+          state.moment = parsed.moment || state.moment;
+          state.answers = parsed.answers || {};
+        }
+      }
+    } catch (e) {}
+    document.getElementById("playerName").value = state.name;
+    document.getElementById("playerPosition").value = state.position;
+    document.getElementById("sessionDate").value = state.date;
+    document.getElementById("seasonMoment").value = state.moment;
+  }
+
+  function saveState() {
+    state.name = document.getElementById("playerName").value.trim();
+    state.position = document.getElementById("playerPosition").value.trim();
+    state.date = document.getElementById("sessionDate").value;
+    state.moment = document.getElementById("seasonMoment").value;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderQuestions() {
+    var container = document.getElementById("questionsContainer");
+    var html = "";
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var q = QUESTIONS[i];
+      var val = state.answers[q.id];
+      var btns = "";
+      for (var v = 1; v <= 5; v++) {
+        var selClass = (val === v) ? " selected" : "";
+        btns += '<button type="button" class="likert-btn' + selClass + '" onclick="selectAnswer(' + q.id + ',' + v + ')">' +
+                  '<span class="val">' + v + '</span>' +
+                  '<span class="lbl">' + SCALE_LABELS[v] + '</span>' +
+                '</button>';
+      }
+      var cardClass = val ? "question-card answered" : "question-card";
+      html += '<div class="' + cardClass + '" id="q-card-' + q.id + '">' +
+                '<div class="q-header">' +
+                  '<div class="q-num">' + q.id + '</div>' +
+                  '<div class="q-text">' + q.text + '</div>' +
+                '</div>' +
+                '<div class="likert-options">' + btns + '</div>' +
+              '</div>';
+    }
+    container.innerHTML = html;
+    updateProgress();
+  }
+
+  function selectAnswer(qId, value) {
+    state.answers[qId] = value;
+    saveState();
+
+    var card = document.getElementById("q-card-" + qId);
+    if (card) {
+      card.classList.add("answered");
+      card.classList.remove("highlight-missing");
+      var btns = card.querySelectorAll(".likert-btn");
+      for (var i = 0; i < btns.length; i++) {
+        if (i + 1 === value) {
+          btns[i].classList.add("selected");
+        } else {
+          btns[i].classList.remove("selected");
+        }
+      }
+    }
+
+    updateProgress();
+
+    // Auto-scroll to next unanswered question on iPhone
+    var autoAdvance = document.getElementById("autoAdvance");
+    if (autoAdvance && autoAdvance.checked) {
+      setTimeout(function() {
+        var nextCard = document.getElementById("q-card-" + (qId + 1));
+        if (nextCard && !state.answers[qId + 1]) {
+          nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (Object.keys(state.answers).length === 30) {
+          var panel = document.getElementById("sendPanel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 180);
+    }
+  }
+
+  function updateProgress() {
+    var count = Object.keys(state.answers).length;
+    var pct = Math.round((count / 30) * 100);
+    document.getElementById("progressText").textContent = "Progression : " + count + " / 30";
+    document.getElementById("progressPercent").textContent = pct + " %";
+    document.getElementById("progressFill").style.width = pct + "%";
+
+    var sendPanel = document.getElementById("sendPanel");
+    if (count === 30) {
+      sendPanel.classList.add("visible");
+    } else {
+      sendPanel.classList.remove("visible");
+    }
+  }
+
+  function scrollToNextMissing() {
+    var missing = null;
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (!state.answers[QUESTIONS[i].id]) {
+        missing = QUESTIONS[i];
+        break;
+      }
+    }
+    if (!missing) {
+      document.getElementById("sendPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast("Toutes les questions sont complétées !");
+      return;
+    }
+    var el = document.getElementById("q-card-" + missing.id);
+    if (el) {
+      el.classList.add("highlight-missing");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function validateIdentity() {
+    saveState();
+    if (!state.name) {
+      showToast("⚠️ Indique ton Prénom / Nom en haut de page.");
+      var elName = document.getElementById("playerName");
+      elName.scrollIntoView({ behavior: "smooth", block: "center" });
+      elName.focus();
+      return false;
+    }
+    if (!state.position) {
+      showToast("⚠️ Indique ta Catégorie / Poste en haut de page.");
+      var elPos = document.getElementById("playerPosition");
+      elPos.scrollIntoView({ behavior: "smooth", block: "center" });
+      elPos.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function buildPayload() {
+    var answersArr = [];
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      answersArr.push(state.answers[QUESTIONS[i].id] || 0);
+    }
+    var payloadObj = {
+      v: 1,
+      name: state.name,
+      position: state.position,
+      date: state.date,
+      moment: state.moment,
+      answers: answersArr
+    };
+    var jsonStr = JSON.stringify(payloadObj);
+    var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    return {
+      payloadObj: payloadObj,
+      code: "RUGBY_DATA:" + b64,
+      message: "🏉 Profil Mental Rugby — " + state.name + " (" + state.position + ") — " + state.date + "\nRUGBY_DATA:" + b64
+    };
+  }
+
+  function sendViaWhatsApp() {
+    if (!validateIdentity()) return;
+    var data = buildPayload();
+    window.location.href = "https://wa.me/?text=" + encodeURIComponent(data.message);
+  }
+
+  function shareNativeiOS() {
+    if (!validateIdentity()) return;
+    var data = buildPayload();
+    if (navigator.share) {
+      navigator.share({
+        title: "Profil Mental Rugby — " + state.name,
+        text: data.message
+      }).catch(function() {});
+    } else {
+      copyResultCode();
+    }
+  }
+
+  function copyResultCode() {
+    if (!validateIdentity()) return;
+    var data = buildPayload();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data.message).then(function() {
+        showToast("✅ Code copié ! Colle-le dans un message au coach.");
+      }).catch(function() {
+        prompt("Copie ce texte et envoie-le au coach :", data.message);
+      });
+    } else {
+      prompt("Copie ce texte et envoie-le au coach :", data.message);
+    }
+  }
+
+  function resetForm() {
+    if (!confirm("Effacer toutes tes réponses pour recommencer à zéro ?")) return;
+    state.answers = {};
+    saveState();
+    renderQuestions();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function() { t.classList.remove("show"); }, 3200);
+  }
+
+  ["playerName", "playerPosition", "sessionDate", "seasonMoment"].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", saveState);
+    el.addEventListener("change", saveState);
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+    loadState();
+    renderQuestions();
+  });
+</script>
+</body>
+</html>
